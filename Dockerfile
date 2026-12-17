@@ -20,6 +20,7 @@ RUN git clone --branch v1.1.1 --single-branch --depth 1 https://github.com/micma
 # Compilaton de CCTag
 RUN git clone --branch v1.0.4  --single-branch --depth 1 https://github.com/alicevision/CCTag.git ./cctag && \
     cd ./cctag && \
+    sed  -i.bak 's/6144/16384/' src/cctag/Types.hpp && \
     mkdir build && cd build && \
     (cmake -DCMAKE_BUILD_TYPE=Release ../ || (echo "CUDA non trouvé, désactivation de CUDA" && cmake -DCMAKE_BUILD_TYPE=Release -DCCTAG_WITH_CUDA:BOOL=OFF ../)) && \
     make -j"$(( $(nproc) / 2 ))" && \
